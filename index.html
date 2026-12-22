@@ -94,5 +94,5 @@ addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){
 m.addEventListener('click',e=>{const t=e.target.closest('.tap'),a=t&&t.getAnimations()[0];if(!a)return;let r=Math.min(24,a.playbackRate+10);const slow=()=>{r=Math.max(1,r*.975);a.playbackRate=r;if(r>1)requestAnimationFrame(slow)};if(a.playbackRate>1){return}slow()});
 size();
 const ok=()=>{size();document.body.classList.add('ok')};
-document.readyState==='complete'?ok():addEventListener('load',()=>requestAnimationFrame(ok));setTimeout(ok,10000);
+document.readyState==='complete'?ok():addEventListener('load',()=>requestAnimationFrame(ok));setTimeout(ok,10000);addEventListener('pageshow',e=>{if(e.persisted)location.reload()});const VER='20261221220144';fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok&&r.text()).then(v=>{v=v&&v.trim();if(v&&v!==VER&&sessionStorage.getItem('rec')!==v){sessionStorage.setItem('rec',v);location.reload()}}).catch(()=>{});
 }</script></body></html>
